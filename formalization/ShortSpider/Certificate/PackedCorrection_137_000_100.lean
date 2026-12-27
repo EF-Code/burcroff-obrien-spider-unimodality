@@ -105,5 +105,5 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 theorem cert_137_000_100 : correctionsCheck 137 0 witness_137_000_100=true := by decide +kernel
 theorem PackedCorrection_137_000_100 (i : Nat) (hi : i < 100) : Exact.linearCorrectionCase (0+i) 137=true :=
-  correctionsCheck_sound 137 0 witness_137_000_100 cert_137_000_100 i (by simpa using hi)
+  correctionsCheck_sound 137 0 witness_137_000_100 cert_137_000_100 i (by rw [show witness_137_000_100.length=100 by decide]; exact hi)
 end ShortSpider.Packed
