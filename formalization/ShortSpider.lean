@@ -37,3 +37,4 @@ import ShortSpider.WideReferenceMargins
 import ShortSpider.GeneralWideHalfMask
 import ShortSpider.WideMaskedBridge
 import ShortSpider.WideChunkCertificate
+import ShortSpider.Certificate.CombinedAll

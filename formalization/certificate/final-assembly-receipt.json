@@ -1,0 +1,22 @@
+{
+  "toolchain": "Lean 4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_sha256": "8d98aed91112ecf3c27623c806a056552dff5c0380d35a2418b588ae3041b3f7",
+  "olean_sha256": "41613f28d94aad2608542acf0b768e05c9fe4ffe5b0b5320a8f960bac46d1091",
+  "audit_sha256": "4a8d714f99bfa2d1f64f4a82c7fa35d2d5a5d015640358d3989ecbaaf7ca9bfb",
+  "base_receipt_sha256": "c46ec70da1b2862278bbe280a949f4fcfc30a7d0b497c001a02ee030b6bb2534",
+  "correction_receipt_sha256": "07de5398c738e1a21d50fa1edf9947182efaabed7b888e01d97f33edd979590b",
+  "finite_base_cases": 4319,
+  "finite_correction_cases": 17195,
+  "base_rows": 183,
+  "correction_rows": 181,
+  "analytic_outside_bound": 540,
+  "kernel_assembly_exit": 0,
+  "kernel_assembly_seconds": 13.218,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "clean_pinned_replay": "pending"
+}

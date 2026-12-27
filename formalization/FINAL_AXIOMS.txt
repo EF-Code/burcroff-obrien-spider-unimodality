@@ -1,0 +1,24 @@
+ShortSpider.conjecture37 :
+  (∀ (a b c : ℕ), ∃ m, ShortSpider_hasMode (ShortSpider_coeff a b c) m) ∧
+    ∀ (a b c : ℕ),
+      ShortSpider_modeStep (ShortSpider_coeff a b c) (ShortSpider_coeff (a + 1) b c) ∧
+        ShortSpider_modeStep (ShortSpider_coeff (a + 1) b c) (ShortSpider_coeff a (b + 1) c) ∧
+          ShortSpider_modeStep (ShortSpider_coeff a (b + 1) c) (ShortSpider_coeff a b (c + 1))
+ShortSpider.unimodal (a b c : ℕ) : ∃ m, ShortSpider_hasMode (ShortSpider_coeff a b c) m
+ShortSpider.adjacentModes (a b c : ℕ) :
+  ShortSpider_modeStep (ShortSpider_coeff a b c) (ShortSpider_coeff (a + 1) b c) ∧
+    ShortSpider_modeStep (ShortSpider_coeff (a + 1) b c) (ShortSpider_coeff a (b + 1) c) ∧
+      ShortSpider_modeStep (ShortSpider_coeff a (b + 1) c) (ShortSpider_coeff a b (c + 1))
+'ShortSpider.Exact.combinedBridge540' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.allCorrectionCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.conjecture37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.adjacentModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ShortSpider_coeff : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun a b c k =>
+  {S ∈ Finset.univ.powerset |
+      S.card = k ∧ ∀ (v : Fin (1 + a + 2 * b + 3 * c)), v ∈ S ∨ ∃ u ∈ S, ShortSpider_adj a b c ↑u ↑v}.card
+def ShortSpider_hasMode : (ℕ → ℕ) → ℕ → Prop :=
+fun f m => (∀ k < m, f k ≤ f (k + 1)) ∧ ∀ (k : ℕ), m ≤ k → f (k + 1) ≤ f k
+def ShortSpider_modeStep : (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun f g => ∃ m m', ShortSpider_hasMode f m ∧ ShortSpider_hasMode g m' ∧ m ≤ m' ∧ m' ≤ m + 1
