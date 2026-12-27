@@ -1,0 +1,9 @@
+'ShortSpider.GenericRecurrence.grid_rec_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.GenericRecurrence.grid_rec_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.GenericRecurrence.initialCheck_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.GenericRecurrence.generic_two_axis_mode_step_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShortSpider.GenericRecurrence.grid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.GenericRecurrence.grid_2_9_hasMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.GenericRecurrence.grid_3_9_hasMode' depends on axioms: [propext, Classical.choice, Quot.sound]
