@@ -1,0 +1,7 @@
+{
+  "commit": "09e03e49694b739d53c098e9de60c78512154cdc",
+  "reachable_modules": 1399,
+  "source_differences": 0,
+  "final_source_sha256": "8d98aed91112ecf3c27623c806a056552dff5c0380d35a2418b588ae3041b3f7",
+  "audit_sha256": "4a8d714f99bfa2d1f64f4a82c7fa35d2d5a5d015640358d3989ecbaaf7ca9bfb"
+}

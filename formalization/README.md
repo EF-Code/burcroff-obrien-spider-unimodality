@@ -1,6 +1,51 @@
-# Short-arm spider formalization — verified milestone 1
+# Short-arm spider formalization
 
-**Status:** Partial formalization, not a Lean proof of Conjecture 3.7 yet.
+**Current status:** The unconditional Lean proof of Burcroff–O'Brien
+Conjecture 3.7 has compiled and passed the kernel in the pinned Lean 4.19.0 /
+Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` environment. Independent
+mathematical review is pending. A separate clean-checkout replay of the
+complete dependency closure is underway.
+
+The final theorem is [`ShortSpider.conjecture37`](ShortSpider/Certificate/CombinedAll.lean).
+It proves unimodality and all three adjacent leaf-extension mode steps for
+the actual dominating-set coefficients of every canonical short-arm
+spider, with no bound on the number of arms. The separate theorems
+`ShortSpider.unimodal` and `ShortSpider.adjacentModes` are projections of
+the same proof. This is the short-arm result, not the unrestricted
+tree-domination conjecture.
+
+- [Exact statement and axiom audit](FINAL_AXIOMS.txt): only `propext`,
+  `Classical.choice` and `Quot.sound` are used by the final theorem.
+- [Final assembly receipt](certificate/final-assembly-receipt.json): exit
+  0 on the unconditional theorem, with source and output SHA-256.
+- [Base certificates](certificate/packed-base-receipt.json): 4,319 retained
+  cases, 183 finite rows.
+- [Correction certificates](certificate/packed-correction-receipt.json):
+  17,195 retained cases, 181 finite rows.
+- Every retained finite case was accepted using Lean's kernel, with
+  `decide +kernel` and proved soundness/equivalence; external native
+  diagnostic receipts are historical corroboration, not theorem axioms.
+- The clean pinned checkout at commit
+  `09e03e49694b739d53c098e9de60c78512154cdc` matched all 1,399 reachable
+  source modules byte-for-byte. The replay starts with no local project
+  `.olean` files and reuses only the pinned Mathlib build cache.
+
+To rebuild in a clean checkout, install the pinned Lean version, obtain
+the matching Mathlib cache, then run the bounded-concurrency complete
+closure rebuild:
+
+```sh
+lake update
+lake exe cache get
+lake env python certificate/rebuild_pinned.py --root . --module ShortSpider --workers 4 --receipt clean-replay.json
+lake env lean FinalAudit.lean
+```
+
+The archived milestones below record the historical development path.
+Any older statements of incomplete finite certificates describe the
+status **at that milestone**, not the current final proof.
+
+## Historical milestone 1: graph encoding and coefficient formula
 
 Lean 4.19.0, Mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
 The definitions `ShortSpider_arc`, `ShortSpider_adj`, `ShortSpider_coeff`,
@@ -41,7 +86,7 @@ All six modules were compiled with the pinned Lean/mathlib environment.
 custom axioms, external certificates, or native computation axioms are
 used in these verified modules.
 
-**Remaining work:** Formalize weighted rank coupling, uniform analytic bounds,
+**Remaining work at this historical checkpoint:** Formalize weighted rank coupling, uniform analytic bounds,
 log-concavity/likelihood-ratio preservation, exact finite bridge as theorem
 (not a GMP receipt), exceptional mode computations, then assemble
 `ShortSpider.conjecture37` on the actual graph count.
@@ -89,7 +134,7 @@ Additional verified modules:
 - `ReferenceMargins`: exact logarithmic central reference LR margins for all three extensions, including a direct factorization for the upper replacement margin.
 - `LargeModeStep`: **the full infinite large-s adjacent-mode theorem** (s >=540) for all three extensions and arbitrary b, for actual first omission modes. All analytic work of the large-s case is now assembled in Lean, with no probabilistic coupling assumptions.
 - `GraphAssembly`: exact reversal into the public graph-level selected-variable coefficient definitions. `unimodal_large` and `adjacentModes_large` are genuine restricted versions of the Prove2Me targets, with only the threshold hypothesis.
-- `SmallBridge`: small-s unimodality lifted from the finite bridge using verified LC and unbounded high-factor convolution, including center correction. `unimodal_of_bridge` proves the exact full graph-level unimodality statement conditional only on the boolean kernel certificate through 540. That certificate remains open.
+- `SmallBridge`: small-s unimodality lifted from the finite bridge using verified LC and unbounded high-factor convolution, including center correction. `unimodal_of_bridge` proves the exact full graph-level unimodality statement conditional only on the boolean kernel certificate through 540. That certificate remained open at the time.
 - `SmallModeStep`: all unbounded-b small-s LR lifting and correction cutoff formally assembled.
 - `Exceptions`, `ExceptionSigns`, `ExceptionSmall`, `ExceptionAssembly`: two exceptional replacement families fully handled, every b. 24 strict symbolic adjacent signs for b >=30, plus 60 exact small-b pairs verified by six separate decide +kernel proofs.
 - `ConditionalTheorem`: **the entire precise public combined conjecture follows from the single executable finite bridge premise** Exact.bridgeFast 540=true. All mathematical branches are proved; the only unclosed obligation is actual kernel certification of that finite equality.
@@ -201,7 +246,7 @@ certificate/generate_strong_chunks.py. It reuses existing base chunk
 certificates from the earlier mask, only runs the retained correction
 rows, and assembles individual StrongRow declarations. The final
 assembly (--final) refuses to run while any required row is missing.
-The full kernel-only certificate remains incomplete.
+The full kernel-only certificate remained incomplete at that checkpoint.
 
 ### General half-prefix
 
@@ -222,7 +267,7 @@ The widened all-triple mask is now connected to the exact graph theorem:
 (3,511 five-case chunks), a total of 26,425 cases and 5,431 chunks.
 All rows c ≥ 183 are discharged by `Exact.wideMaskedRow_high`, with
 no polynomial determinant enumeration. The pure-kernel finite evaluation
-remains incomplete; earlier native receipts are not substitutes.
+remained incomplete at that checkpoint; earlier native receipts are not substitutes.
 
 ### Packed pure-kernel correction certificates and combined mask
 
@@ -245,5 +290,7 @@ previous wide mask it leaves exactly 4,319 base cases (940 old-style
 five-case chunks). All other base rows follow from verified analytic
 theorems. Packed decoding is proved equal to the original exact
 coefficient generator, so it can accelerate the remaining pure-kernel
-LC/LR checks. The final combined theorem is conditional on
-`Exact.maskedBridge_combined 540 = true` until every base row is complete.
+LC/LR checks. The final combined theorem was conditional on
+`Exact.maskedBridge_combined 540 = true` at that checkpoint.
+The unconditional equality and final graph theorem are now assembled in
+`ShortSpider/Certificate/CombinedAll.lean`.
