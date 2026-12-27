@@ -76,6 +76,8 @@ Additional verified modules:
 - `WeightedBounds`: all weighted reference polynomial coefficients satisfy the exact adjacent rank bounds (weights in [1,2]), proven by induction through multiplication by each bit factor. Positivity through the degree, zero beyond the degree, strict corrected prefix and reference nonincreasing suffix follow.
 - `Convolution`: global LR and global LC (expressed as LR relative to the shift) are preserved by multiplication by an arbitrary power of every nonnegative linear factor, including the common (1+2z)^b factors in the manuscript. The determinant proof handles zero-support endpoints.
 - `Newton`: genuine Newton inequalities for all weighted reference products, by direct induction on linear factors. The four-coefficient determinant proof reduces its residual to an exact square; it requires neither real-rootedness machinery nor a custom axiom. Gives the actual needed Newton reserve and ordinary log-concavity.
+- `QuadraticConv`: quadratic TP2 convolution preserves global LR and LC; support-sensitive LR transitivity and no-hole proofs.
+- `RankOrder`: actual switched polynomial is LR-below the reference and reference is LR-below the correction (when applicable). These are direct determinant/factor proofs, not conditional probabilistic claims. The nonnegative successful factor lies below the reference and has decreasing relative rank coefficients. Actual strict prefix and nonincreasing suffix are kernel verified.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 
