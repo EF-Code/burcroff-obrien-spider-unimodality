@@ -45,3 +45,52 @@ used in these verified modules.
 log-concavity/likelihood-ratio preservation, exact finite bridge as theorem
 (not a GMP receipt), exceptional mode computations, then assemble
 `ShortSpider.conjecture37` on the actual graph count.
+
+## Milestone 2: exact computational and analytic foundations
+
+Additional verified modules:
+- `Modes`: mode transport and reflection, global LR mode sandwich, and
+  adjacent-to-global LR on positive support.
+- `ExactCoeffs`: executable exact integer-list arithmetic, with all
+  multiplications, shifts, additions and subtractions proved equivalent
+  to polynomial coefficients. The main executable theorem
+  `ShortSpider.Exact.at_spider_eq_actual` certifies every coefficient
+  against the actual dominating-set count, for all parameters.
+- `FiniteChecks`: exact LC/LR/mode test programs and soundness theorems,
+  including precise finite bridge interpretation.
+- `FastChecks`: streaming LC and LR comparisons, mode checks and first-mode
+  certificates, all proved sound.
+- `FinitePilot`, `FastPilot10`: **kernel-certified bridge bound 10**.
+  Complete exact evaluation covers 55 base LC cases, 155 base LR pairs,
+  and 275 corrected mode pairs (with the designated lower-LR exceptions
+  explicitly flagged). This is a partial finite bridge, not bound 540.
+- `AnalyticScalars`: explicit exponential threshold starting at 539,
+  perturbation vs reference margin, central bounds, distinguished bit
+  and pair scalar inequalities, inverse-ratio gap, log Lipschitz,
+  slope estimate, adding-bit lower and upper LR margins, replacement
+  lower LR margin, scalar Newton log reserve.
+- `Coupling`: generic global LR implies cumulative stochastic order
+  (prefix–tail double sum), cumulative mass formula and feasibility of
+  downward high-bit transport, mass order comparison, normalized
+  probability and per-bit bounds.
+- `Closure`: central LC plus monotone prefix/suffix implies unimodality;
+  strict adjacent inequalities bound a mode to the two required ranks.
+
+**Exact computation policy.** Both pilot theorems use `decide +kernel`;
+no compiler-trusted native_decide axiom is used. The ordinary checker's
+bound-10 verification took 58.5 seconds with kernel evaluation; the
+streaming check took 21.1 seconds. A monolithic bound-20 streaming proof
+was killed by the resource limit (exit 137); a 20-row compilation was
+interrupted when system memory approached exhaustion. Further chunking,
+sharing of coefficient recurrence states, and/or sharper mathematical
+finite reductions are necessary to close the full 540 bridge. Failed
+experiments are not presented as certificates.
+
+**Still open in Lean:** actual weighted hypergeometric LR and low/high
+deletion bounds (the generic stochastic comparison and transport lemmas
+are proved); integration bounding actual conditional coefficient ratios;
+Newton inequality for the weighted bit polynomials and the remaining
+reference upper bound; ordinary log-concavity/likelihood-ratio preservation
+under convolution; full finite threshold and symbolic exception bridge;
+assembly of final graph-level theorem. These are research obligations,
+not lemmas assumed by the verified modules.
