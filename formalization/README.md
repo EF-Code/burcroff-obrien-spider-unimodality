@@ -90,6 +90,9 @@ Additional verified modules:
 - `LargeModeStep`: **the full infinite large-s adjacent-mode theorem** (s >=540) for all three extensions and arbitrary b, for actual first omission modes. All analytic work of the large-s case is now assembled in Lean, with no probabilistic coupling assumptions.
 - `GraphAssembly`: exact reversal into the public graph-level selected-variable coefficient definitions. `unimodal_large` and `adjacentModes_large` are genuine restricted versions of the Prove2Me targets, with only the threshold hypothesis.
 - `SmallBridge`: small-s unimodality lifted from the finite bridge using verified LC and unbounded high-factor convolution, including center correction. `unimodal_of_bridge` proves the exact full graph-level unimodality statement conditional only on the boolean kernel certificate through 540. That certificate remains open.
+- `SmallModeStep`: all unbounded-b small-s LR lifting and correction cutoff formally assembled.
+- `Exceptions`, `ExceptionSigns`, `ExceptionSmall`, `ExceptionAssembly`: two exceptional replacement families fully handled, every b. 24 strict symbolic adjacent signs for b >=30, plus 60 exact small-b pairs verified by six separate decide +kernel proofs.
+- `ConditionalTheorem`: **the entire precise public combined conjecture follows from the single executable finite bridge premise** Exact.bridgeFast 540=true. All mathematical branches are proved; the only unclosed obligation is actual kernel certification of that finite equality.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 
@@ -103,9 +106,9 @@ sharing of coefficient recurrence states, and/or sharper mathematical
 finite reductions are necessary to close the full 540 bridge. Failed
 experiments are not presented as certificates.
 
-**Still open in Lean:** kernel-certified finite bridge through 540,
-including unbounded-b lifting for the small-s LR comparisons and two
-symbolic exceptions; final combination of the small-s and large-s
-graph-level results into the unrestricted public target statements.
-All large-s analytic obligations in the manuscript now have actual
-Lean theorems, using direct algebraic alternatives to weighted coupling.
+**Still open in Lean:** exactly one concrete executable finite bridge
+certificate, `Exact.bridgeFast 540 = true`. The final theorem
+`ShortSpider.conjecture37_of_bridge` has this equality as its only
+explicit premise and states the full Prove2Me combined graph-level
+assertion. This premise has not yet been proved in Lean. The external
+GMP receipt is not substituted for kernel evaluation.

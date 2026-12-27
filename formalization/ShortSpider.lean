@@ -25,3 +25,4 @@ import ShortSpider.ReferenceMargins
 import ShortSpider.LargeModeStep
 import ShortSpider.GraphAssembly
 import ShortSpider.SmallBridge
+import ShortSpider.ConditionalTheorem
