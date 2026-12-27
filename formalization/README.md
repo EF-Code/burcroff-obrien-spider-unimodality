@@ -3,8 +3,8 @@
 **Current status:** The unconditional Lean proof of Burcroff–O'Brien
 Conjecture 3.7 has compiled and passed the kernel in the pinned Lean 4.19.0 /
 Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b` environment. Independent
-mathematical review is pending. A separate clean-checkout replay of the
-complete dependency closure is underway.
+mathematical review is pending. A separate clean-checkout replay of all 1,399 reachable source modules
+completed with exit 0, and the final axiom audit matched byte-for-byte.
 
 The final theorem is [`ShortSpider.conjecture37`](ShortSpider/Certificate/CombinedAll.lean).
 It proves unimodality and all three adjacent leaf-extension mode steps for
@@ -27,8 +27,12 @@ tree-domination conjecture.
   diagnostic receipts are historical corroboration, not theorem axioms.
 - The clean pinned checkout at commit
   `09e03e49694b739d53c098e9de60c78512154cdc` matched all 1,399 reachable
-  source modules byte-for-byte. The replay starts with no local project
-  `.olean` files and reuses only the pinned Mathlib build cache.
+  source modules byte-for-byte. The replay started with no local project
+  `.olean` files and reused only the pinned Mathlib build cache. All 1,399
+  modules passed in 1,734.18 seconds with four workers. The reconstructed
+  [complete replay receipt](certificate/clean-pinned-replay/manifest.json)
+  contains each source and olean hash, and the separate
+  [clean final audit](CLEAN_FINAL_AXIOMS.txt) matches the original exactly.
 
 To rebuild in a clean checkout, install the pinned Lean version, obtain
 the matching Mathlib cache, then run the bounded-concurrency complete

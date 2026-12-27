@@ -18,5 +18,14 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "clean_pinned_replay": "pending"
+  "clean_pinned_replay": {
+    "status": "passed",
+    "manifest": "clean-pinned-replay/manifest.json",
+    "source_pin": "09e03e49694b739d53c098e9de60c78512154cdc",
+    "total_modules": 1399,
+    "process_exit": 0,
+    "final_audit_comparison_exit": 0,
+    "wall_seconds": 1734.180040243,
+    "receipt_sha256": "cfb16d12d8e597d6ca021db80757672aaeb50832a37c23b2a7758419eece4fe0"
+  }
 }

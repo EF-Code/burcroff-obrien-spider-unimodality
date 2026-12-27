@@ -1,0 +1,85 @@
+{
+  "source_pin": "09e03e49694b739d53c098e9de60c78512154cdc",
+  "lean": "4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "replay_status": "passed",
+  "process_exit": 0,
+  "completed": 1399,
+  "total": 1399,
+  "wall_seconds": 1734.180040243,
+  "workers": 4,
+  "module_seconds": 6238.122,
+  "failed_modules": 0,
+  "initial_project_oleans": 0,
+  "source_byte_differences": 0,
+  "receipt_sha256": "cfb16d12d8e597d6ca021db80757672aaeb50832a37c23b2a7758419eece4fe0",
+  "receipt_bytes": 433370,
+  "parts": [
+    {
+      "file": "part-000.jsonfrag",
+      "bytes": 49916,
+      "sha256": "a971affacc975b6035597ba523536191d7e53b1c404b68aa819e72cccc061786"
+    },
+    {
+      "file": "part-001.jsonfrag",
+      "bytes": 49999,
+      "sha256": "332a1f194dcf365266ac3bd292fe1ae8d76dc759f99ef5f24ae1ef94fac593d4"
+    },
+    {
+      "file": "part-002.jsonfrag",
+      "bytes": 49919,
+      "sha256": "f2048393f3e49ca2284ced1ac19e1dac963b372029c716ac6179d99baafd84a6"
+    },
+    {
+      "file": "part-003.jsonfrag",
+      "bytes": 49917,
+      "sha256": "f5d139cf0ecac8923bdd07a74b427de9a94d3d84626579c6853e7d961c3438e4"
+    },
+    {
+      "file": "part-004.jsonfrag",
+      "bytes": 49949,
+      "sha256": "f9a31b3028ccacfccec83a46a61ce02b6a30d5df58158160e8b203cb7aa4d054"
+    },
+    {
+      "file": "part-005.jsonfrag",
+      "bytes": 49942,
+      "sha256": "f25ccd6f82b7ab880f0673666dec3d11cb698fa2d6f8173ddbc117a555566b28"
+    },
+    {
+      "file": "part-006.jsonfrag",
+      "bytes": 49966,
+      "sha256": "e210e26b0bdbab7439003c35dc0096155ff5d5ba6b58b89dc9a5de21bf7c7a33"
+    },
+    {
+      "file": "part-007.jsonfrag",
+      "bytes": 49990,
+      "sha256": "63aa244e53e8552849c396d2b1b9be037c69041f3b4ee5e68db9d43bbb3b49eb"
+    },
+    {
+      "file": "part-008.jsonfrag",
+      "bytes": 33772,
+      "sha256": "e35204474bf8f4bfbc898ab11e5f23b01d53419fc2a80de69fa96cd487b660f9"
+    }
+  ],
+  "reconstruct": "cat part-*.jsonfrag > clean-pinned-replay.json; sha256sum clean-pinned-replay.json",
+  "final_modules": [
+    {
+      "module": "ShortSpider.Certificate.CombinedAll",
+      "exit": 0,
+      "seconds": 13.116,
+      "source_sha256": "8d98aed91112ecf3c27623c806a056552dff5c0380d35a2418b588ae3041b3f7",
+      "olean_sha256": "41613f28d94aad2608542acf0b768e05c9fe4ffe5b0b5320a8f960bac46d1091",
+      "output": "'ShortSpider.conjecture37' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortSpider.unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortSpider.adjacentModes' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "ShortSpider",
+      "exit": 0,
+      "seconds": 2.2,
+      "source_sha256": "610aa92685fcd4d684d2ee88aa0dcd17caecdfb694a8ff271a9adbdeb2c45aef",
+      "olean_sha256": "c1e635cd4d25cabcff180f749abba59d0df18bf680ee17f9caf1d2e2ab103dad"
+    }
+  ],
+  "separate_final_audit_exit": 0,
+  "audit_comparison_exit": 0,
+  "audit_sha256": "4a8d714f99bfa2d1f64f4a82c7fa35d2d5a5d015640358d3989ecbaaf7ca9bfb"
+}
