@@ -83,6 +83,13 @@ Additional verified modules:
 - `CorrectionLC`: the exact high-rank deletion inequality, binomial correction and triple-ratio growth/convexity; proves ordinary LC of the actual successful factor for all parameters.
 - `CentralLC`: actual central determinant and analytic unimodality theorem when s=a+c >=539 and m <=3s+2.
 - `AllDegreeLC`: **the full infinite large-s unimodality theorem** for all a+c >=539, independently of b. Uses unimodality preservation under linear convolution and agreement through the mode interval when correction starts later. This is not yet the unrestricted conjecture, as the finite small-s cases and adjacent mode theorem remain.
+- `ReferenceCurvature`: exact weighted reference inverse-rank curvature, via polynomial derivatives and monotonic expected counts deduced from LR order. In particular vacancy mass drops by between one and two, inverse-rank increments lie between 1/(2m) and 17/m on the central interval. No conditional probability coupling assumption.
+- `PerturbationSlope`: replaces nested stochastic subset coupling with coefficient inequalities from the common high-bit factors. Proves the actual central decrement 0 <= H_i-H_(i+1) <= 17s exp(-s/36)/m, including correction. A slightly larger constant than the manuscript; the large-s margin needs the corresponding strengthened numerical threshold.
+- `LogPerturbation`: actual logarithmic correction variation <= (38s+17) exp(-s/36)/m on central ranks, and explicit strengthened numerical threshold still starts at s=539. The graph-level factorization of log actual coefficients is exact.
+- `ReferenceMargins`: exact logarithmic central reference LR margins for all three extensions, including a direct factorization for the upper replacement margin.
+- `LargeModeStep`: **the full infinite large-s adjacent-mode theorem** (s >=540) for all three extensions and arbitrary b, for actual first omission modes. All analytic work of the large-s case is now assembled in Lean, with no probabilistic coupling assumptions.
+- `GraphAssembly`: exact reversal into the public graph-level selected-variable coefficient definitions. `unimodal_large` and `adjacentModes_large` are genuine restricted versions of the Prove2Me targets, with only the threshold hypothesis.
+- `SmallBridge`: small-s unimodality lifted from the finite bridge using verified LC and unbounded high-factor convolution, including center correction. `unimodal_of_bridge` proves the exact full graph-level unimodality statement conditional only on the boolean kernel certificate through 540. That certificate remains open.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 
@@ -96,11 +103,9 @@ sharing of coefficient recurrence states, and/or sharper mathematical
 finite reductions are necessary to close the full 540 bridge. Failed
 experiments are not presented as certificates.
 
-**Still open in Lean:** actual weighted hypergeometric LR and low/high
-deletion bounds (the generic stochastic comparison and transport lemmas
-are proved); integration bounding actual conditional coefficient ratios;
-the remaining
-reference upper bound; remaining general quadratic log-concavity preservation
-under convolution; full finite threshold and symbolic exception bridge;
-assembly of final graph-level theorem. These are research obligations,
-not lemmas assumed by the verified modules.
+**Still open in Lean:** kernel-certified finite bridge through 540,
+including unbounded-b lifting for the small-s LR comparisons and two
+symbolic exceptions; final combination of the small-s and large-s
+graph-level results into the unrestricted public target statements.
+All large-s analytic obligations in the manuscript now have actual
+Lean theorems, using direct algebraic alternatives to weighted coupling.

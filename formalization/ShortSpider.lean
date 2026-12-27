@@ -18,3 +18,10 @@ import ShortSpider.Suppression
 import ShortSpider.CorrectionLC
 import ShortSpider.CentralLC
 import ShortSpider.AllDegreeLC
+import ShortSpider.ReferenceCurvature
+import ShortSpider.PerturbationSlope
+import ShortSpider.LogPerturbation
+import ShortSpider.ReferenceMargins
+import ShortSpider.LargeModeStep
+import ShortSpider.GraphAssembly
+import ShortSpider.SmallBridge
