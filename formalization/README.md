@@ -223,3 +223,27 @@ The widened all-triple mask is now connected to the exact graph theorem:
 All rows c ≥ 183 are discharged by `Exact.wideMaskedRow_high`, with
 no polynomial determinant enumeration. The pure-kernel finite evaluation
 remains incomplete; earlier native receipts are not substitutes.
+
+### Packed pure-kernel correction certificates and combined mask
+
+The finite corrected mode-step branch is now fully certified, not merely
+native-tested. A polynomial is evaluated as a carry-free large integer
+in base 2^w, with a rigorously proved bound on each coefficient digit.
+Per-rank guard bits certify both monotonicity directions using two
+bitwise comparisons, and a candidate first-mode index is checked for
+positivity and strict entrance. The candidate generator is untrusted;
+all candidate checks use `decide +kernel`. Generic soundness is in
+`PackedDigits`, `PackedModeCheck`, `PackedSpider`, `PackedFast`, and
+`PackedCorrection`. The 181 finite correction rows (17,195 cases) are
+assembled in `ShortSpider/Certificate/PackedAllCorrections.lean`, giving
+`Packed.allCorrectionCases` for every c and b<c+5, including the analytic
+high-c branch. Its only axioms are propext, Classical.choice, Quot.sound.
+
+The low-degree analytic mask introduces an alternative 45–75% central
+interval and suppression factor (3/4)^a(19/20)^c. Combined with the
+previous wide mask it leaves exactly 4,319 base cases (940 old-style
+five-case chunks). All other base rows follow from verified analytic
+theorems. Packed decoding is proved equal to the original exact
+coefficient generator, so it can accelerate the remaining pure-kernel
+LC/LR checks. The final combined theorem is conditional on
+`Exact.maskedBridge_combined 540 = true` until every base row is complete.

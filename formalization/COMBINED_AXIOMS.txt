@@ -7,3 +7,5 @@
 'ShortSpider.Packed.decodedCoeffs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortSpider.Packed.decodedBaseCase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortSpider.Packed.decodedBaseRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.finiteCorrections_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.allCorrectionCases' depends on axioms: [propext, Classical.choice, Quot.sound]
