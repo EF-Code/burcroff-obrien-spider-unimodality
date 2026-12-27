@@ -26,3 +26,6 @@ import ShortSpider.LargeModeStep
 import ShortSpider.GraphAssembly
 import ShortSpider.SmallBridge
 import ShortSpider.ConditionalTheorem
+import ShortSpider.ChunkCertificate
+import ShortSpider.MaskedChunkCertificate
+import ShortSpider.NativeEquivalence

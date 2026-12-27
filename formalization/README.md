@@ -93,6 +93,7 @@ Additional verified modules:
 - `SmallModeStep`: all unbounded-b small-s LR lifting and correction cutoff formally assembled.
 - `Exceptions`, `ExceptionSigns`, `ExceptionSmall`, `ExceptionAssembly`: two exceptional replacement families fully handled, every b. 24 strict symbolic adjacent signs for b >=30, plus 60 exact small-b pairs verified by six separate decide +kernel proofs.
 - `ConditionalTheorem`: **the entire precise public combined conjecture follows from the single executable finite bridge premise** Exact.bridgeFast 540=true. All mathematical branches are proved; the only unclosed obligation is actual kernel certification of that finite equality.
+- SharedBridge, LinearRecurrence, ChunkCertificate: exact equivalence of row-shared and O(degree) linear-recurrence executable checkers to the original finite bridge; chunk coverage and final assembly are proved. Resumable five-case chunks run with decide +kernel only; source and build receipts are retained.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 
@@ -112,3 +113,60 @@ certificate, `Exact.bridgeFast 540 = true`. The final theorem
 explicit premise and states the full Prove2Me combined graph-level
 assertion. This premise has not yet been proved in Lean. The external
 GMP receipt is not substituted for kernel evaluation.
+
+### Finite certificate campaign
+
+The only remaining premise is purely executable, but the kernel
+evaluation workload is substantial. LinearRecurrence replaces repeated
+coefficient polynomial multiplication with an exact recurrence derived
+from the weighted and switched polynomial derivative identities.
+ChunkCertificate proves the partition into independent chunks of five
+cases, and also proves that all successful rows imply the original
+bridgeFast equality. Run certificate/generate_chunks.py in a
+Mathlib-configured Lean environment. It records actual exit status,
+elapsed times and source/output SHA-256, and resumes completed chunks.
+No native compiler evaluation is accepted as a formal certificate.
+
+Benchmarks on the development environment: the streaming bound-10
+pilot took 21.1s; shared-row bound-10 took 21.3s; linear-recurrence
+bound-10 took 35.0s (slower at very small sizes). At a=0,c=50 a single
+shared-base case took 6.80s versus 3.49s using the linear recurrence.
+All four initial actual-540 row-zero base chunks (a=0..19) passed;
+first two use the previously verified pilot, next two are fresh kernel
+computations. An independent interpreter run of the entire 540-row
+checker was interrupted before the first row completed, so no full
+executable or kernel success is claimed.
+
+The 540-row domain requires over 58,000 five-case chunks; a full run
+has not been completed. The paper's external GMP receipt remains
+evidence separate from the Lean kernel.
+
+### Compiled diagnostic and tighter analytic mask
+
+A standalone Lean core executable implements the same optimized exact
+checker, with the kernel-checked theorem NativeCore.linearBridge_eq
+proving its mathematical equivalence to the original bridgeFast
+function. Build in formalization using standard Lean 4.19.0 tools:
+
+    export LEAN_PATH="$PWD"
+    lean -o ShortSpider/NativeCore.olean -c /tmp/NativeCore.c ShortSpider/NativeCore.lean
+    lean -c /tmp/NativeRun.c NativeRun.lean
+    leanc -O3 -o /tmp/spider-native /tmp/NativeCore.c /tmp/NativeRun.c
+    /tmp/spider-native 0 540
+
+Six independent compiled shards covering every row 0 through 539
+completed successfully in 352 seconds wall time. The receipt includes
+exact row IDs, compiler version and hashes. **This is a trusted-compiler
+runtime diagnostic, not a kernel proof of the boolean equality.** No
+native_decide theorem or compiler axiom was introduced.
+
+TightSuppression and TightMask improve the central bound to the exact
+rational amplitude (9/11)^a (139/143)^c with all extension margins proved.
+The central band is narrowed to p±2, allowing the analytic mask at base
+degree 300 instead of 540. MaskedBridge proves the full combined goal
+conditional on Exact.maskedBridge 540=true. Exact integer recount:
+31,829 retained base cases vs 146,070, and 132,345 retained correction
+cases vs 148,230. 33,244 expensive five-case chunks vs 59,292. The
+mask is proved monotone separately in a and c, and MaskedChunkCertificate
+checks one cutoff per row to cover its skipped suffix. The full pure
+kernel certificate remains incomplete.

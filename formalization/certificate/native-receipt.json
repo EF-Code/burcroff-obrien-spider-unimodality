@@ -1,0 +1,33 @@
+{
+  "status": "compiled native diagnostic passed; not a kernel-only certificate",
+  "rows": 540,
+  "row_ids_complete": true,
+  "wall_seconds_parallel": 352,
+  "shards": 6,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "native_equivalence_theorem": "ShortSpider.NativeCore.linearBridge_eq",
+  "source_hashes": {
+    "ShortSpider/NativeCore.lean": "fee05cb66fc5e4ac3232866fe980bcc576e8a0415f7d033741ed3cabd496f358",
+    "NativeRun.lean": "18fb49e4f5321557ff215a91c41b5a7ef95c5e0f3836d48c42c9b206ea5417ac",
+    "ShortSpider/NativeEquivalence.lean": "665176c762e9859145df4d6b6b84c36373d77f7c0a424f331ef670c4cd40dbdf"
+  },
+  "generated_c_sha256": {
+    "/tmp/NativeCore.c": "9d2aa16ae257a9b45dbb0e47bf3b852f15260adbe0803f9f27dd3adb4e9964c5",
+    "/tmp/NativeRun.c": "d0437f638800a88aca975869870fa675bfec336f02bb1c2ac63400868c288648"
+  },
+  "native_executable_sha256": "d98c884c36bc8430256927382d1966316f25644c281c1b988f4b19c19ea435cb",
+  "log_hashes": {
+    "certificate/native-logs/rows-0-150.log": "847c2bb8a5740d5ef6cd9abbe58a1be9e43169f468a636b7c1a23aef81d91eb0",
+    "certificate/native-logs/rows-150-255.log": "f67d50d909b34da223c24d4697acabcb8188005b49fe2d1ca7f84ffe3be7b964",
+    "certificate/native-logs/rows-255-335.log": "f5b25f36481ee1ce953da0fae38946d7f6a670fa49954b43ebf43c04f3492eb1",
+    "certificate/native-logs/rows-335-410.log": "33fe8441e4598e25205aaab2b5d3d12596d0b6aa02cda14983d907907fdd75c4",
+    "certificate/native-logs/rows-410-480.log": "e573901e368748564f4b8a82d495fd28a790df4140d80de41596dde77d5d54dc",
+    "certificate/native-logs/rows-480-540.log": "1f107b2fd78b46670a7f8eed513e3b5d4007d9b773776241ffe36ce752f0bbec"
+  },
+  "mask_retained_base": 31829,
+  "mask_retained_correction": 132345,
+  "mask_expensive_chunks": 33244,
+  "unmasked_base": 146070,
+  "unmasked_correction": 148230,
+  "unmasked_chunks": 59292
+}
