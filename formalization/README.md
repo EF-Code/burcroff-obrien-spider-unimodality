@@ -80,6 +80,9 @@ Additional verified modules:
 - `RankOrder`: actual switched polynomial is LR-below the reference and reference is LR-below the correction (when applicable). These are direct determinant/factor proofs, not conditional probabilistic claims. The nonnegative successful factor lies below the reference and has decreasing relative rank coefficients. Actual strict prefix and nonincreasing suffix are kernel verified.
 - `LCAssembly`: ordinary LC of the switched factor and mixed-determinant reserve inequality.
 - `Suppression`: central suppression of the actual switched and successful coefficients by exp(-(a+c)/36) relative to the reference. A new discrete proof successively replaces pair or low factors, each losing at least a 1/36 fraction; avoids formalizing a real integral. Upper coefficient-ratio bounds include zero-support endpoints.
+- `CorrectionLC`: the exact high-rank deletion inequality, binomial correction and triple-ratio growth/convexity; proves ordinary LC of the actual successful factor for all parameters.
+- `CentralLC`: actual central determinant and analytic unimodality theorem when s=a+c >=539 and m <=3s+2.
+- `AllDegreeLC`: **the full infinite large-s unimodality theorem** for all a+c >=539, independently of b. Uses unimodality preservation under linear convolution and agreement through the mode interval when correction starts later. This is not yet the unrestricted conjecture, as the finite small-s cases and adjacent mode theorem remain.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 

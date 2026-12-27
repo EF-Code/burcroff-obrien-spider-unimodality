@@ -15,3 +15,6 @@ import ShortSpider.QuadraticConv
 import ShortSpider.RankOrder
 import ShortSpider.LCAssembly
 import ShortSpider.Suppression
+import ShortSpider.CorrectionLC
+import ShortSpider.CentralLC
+import ShortSpider.AllDegreeLC
