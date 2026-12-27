@@ -1,0 +1,2 @@
+'ShortSpider.coherentModeSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed9dc9f79df5e949e83a5152837744eb7de546b41805870ca451df879bcd2631  ShortSpider/CanonicalMode.lean
