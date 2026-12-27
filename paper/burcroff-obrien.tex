@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\LR}{\preceq_{\rm LR}}
+\newcommand{\E}{\mathbb E}
+\title{Unimodality and adjacent modes of short-arm spiders}
+\author{Emmanuel Francis}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the statement of Conjecture 3.7 of Burcroff and O'Brien: for every spider whose arms have lengths at most three, the domination polynomial is unimodal, and deleting a leaf changes a suitable mode by at most one. The proof combines uniform analytic estimates and a complete finite integer and symbolic verification. We further obtain unimodality for spiders with arbitrarily many arms when at most one arm has length greater than three. The unrestricted spider or tree conjecture is not claimed. The argument has not been independently reviewed or formally verified in Lean.
+\end{abstract}
+
+\section{Statement and notation}
+For a finite graph $G$, write $D_G(x)=\sum_{S\text{ dominating}}x^{|S|}$. A mode of a nonnegative coefficient sequence is an index attaining its largest term. Let $T(a,b,c)$ have a single central vertex and $a,b,c$ arms of lengths one, two, and three respectively, where the parameters are arbitrary nonnegative integers. Let $F(z)=z^{|T|}D_T(z^{-1})$, the omission polynomial. The first mode of a polynomial means the smallest index attaining its maximum.
+\begin{theorem}\label{thm}
+Every $F$ is unimodal. For each legal extension
+\[
+(a,b,c)\longmapsto(a+1,b,c),\quad(a-1,b+1,c),\quad(a,b-1,c+1),
+\]
+the first omission mode increases by either zero or one. Consequently the last selected-vertex mode increases by either one or zero.
+\end{theorem}
+This is the stated short-arm conjecture of Burcroff and O'Brien \cite[Conj.~3.7]{BO}. The proof below uses a finite computation with an explicit bound, not a finite bound on the number of arms.
+
+Put $m=a+b+2c$, $s=a+c$. Conditioning on the central vertex yields
+\begin{align}
+X&=(1+z)^{a+c}(1+2z)^{b+c},\
+Q&=(1+2z)^b(1+3z+z^2)^c,\
+R&=z^{b+c}(1+z)^c,\
+S&=Q-\mathbf 1_{a=0}R,\
+F&=X+zS.\label{eq:F}
+\end{align}
+Indeed, when the center is selected, the three arm factors are $1+z$, $1+2z$, and $1+3z+2z^2$. When the center is omitted and each arm is internally dominated, these factors are $1$, $1+2z$, and $1+3z+z^2$, respectively. If $a=0$, the center remains undominated exactly when all roots of arms are omitted: this contributes $R$. For $a=b=c=0$, the formula gives the isolated selected center, $F=1$. We also use the uncorrected polynomial $F^*=X+zQ$. Subscripts denote coefficients, with zero outside support.
+
+\section{Weighted nested rank coupling}
+A rank-$i$ subset of $m$ bits with weights one or two is sampled with probability proportional to the product of its weights. Let there be $p$ high bits (weight two) and $q$ low bits, $p+q=m$. Thus the rank partition function is $P_i=[z^i](1+z)^q(1+2z)^p$.
+\begin{lemma}\label{coupling}
+The laws at consecutive ranks can be coupled by adding one vacant bit. Given the rank-$i$ set, every particular vacant bit has addition probability at most $2/(m-i)$.
+\end{lemma}
+\begin{proof}
+At rank $k$, let $J$ count occupied high bits; set $u_j\propto\binom pj2^j\binom q{k-j}$ and $v_j\propto\binom pj2^j\binom q{k-1-j}$ for the laws at ranks $k$ and $k-1$. On common support, $u_j/v_j$ is proportional to $(q-k+1+j)/(k-j)$ and is increasing in $j$; $u_j/v_{j-1}$ is proportional to $2(p-j+1)/j$ and is decreasing in $j$. Their support endpoints move by zero or one. Therefore the high-count law at rank $k$ stochastically dominates $v$ and is dominated by $v$ shifted by one. Quantile coupling yields a downward step deleting a high bit with probability
+\[
+\alpha_j=\frac{\sum_{\ell<j}(v_\ell-u_\ell)}{u_j}
+\]
+at every positive $u_j$. Conditional on type, delete uniformly among occupied bits of that type. Permutation symmetry makes the output the exact rank-$k-1$ weighted law.
+
+Uniform deletion would produce a lower high-count law proportional to $v_\ell[2(p-\ell)+q-(k-1-\ell)]$; its density ratio to $v$ decreases with $\ell$. It is stochastically below $v$, so the displayed cumulative formula gives $\alpha_j\le j/k$.
+Reciprocal-weight deletion, with high deletion probability $j/(j+2(k-j))$, produces a lower density ratio proportional to
+\[
+2\left(\frac{q-k+1+\ell}{A+2}+\frac{p-\ell}{A+1}\right),
+\quad A=2(k-1)-\ell.
+\]
+For consecutive $\ell,\ell+1$ in its support, the difference divided by two is
+\[
+\frac1{A+1}\left(\frac{q-k+1+\ell}{A+2}+\frac{p-\ell-1}{A}\right)\ge0.
+\]
+Hence this lower law is stochastically above $v$, yielding
+$\alpha_j\ge j/(j+2(k-j))$. (At $k=1$ the lower rank is deterministic; the indicated bounds hold directly.) Each occupied high bit consequently has deletion probability at most $1/k$, and each occupied low bit at most $2/k$; zero type counts are immediate.
+
+Weighted addition counting gives
+\[
+(m-i)/(i+1)\le P_{i+1}/P_i\le2(m-i)/(i+1).
+\]
+Bayes' rule for the reversed coupling multiplies the downward probability by the new bit's weight and $P_i/P_{i+1}$, proving the claimed bound for each vacant bit.
+\end{proof}
+
+Interpret the factors of $X$ as $a$ distinguished low bits, $c$ designated high--low pairs, and $b$ other high bits. At rank $i$, with $D$ the number of doubly occupied pairs,
+\[
+Q_i/X_i=\E_i[\mathbf 1_{\{\text{no distinguished low bit occupied}\}}2^{-D}].
+\]
+Nested addition makes this ratio nonincreasing. When $a=0$, $R_i/X_i=2^{-(b+c)}\Pr_i(\text{all high bits occupied})$ is nondecreasing. Thus $H_i=S_i/X_i$ is nonnegative nonincreasing, and so is the uncorrected version $Q_i/X_i$. We use $H$ only where $X_i>0$.
+
+For $m\ge3$ and $1\le i\le\lfloor m/3\rfloor$, the weighted counting bounds imply $X_i>X_{i-1}+X_{i-2}$ (taking $X_{-1}=0$). Since $0\le S\le X$ coefficientwise, $F_i\ge X_i$ and $F_{i-1}\le X_{i-1}+X_{i-2}$. Thus the sequence increases strictly through $\lfloor m/3\rfloor$. Both $X$ and $S$ are nonincreasing from $\lceil(2m-1)/3\rceil$ by the upper counting bound and monotonicity of $H$. Accordingly both $F$ and $F^*$ are nonincreasing from
+\[
+K=\lceil(2m-1)/3\rceil+1.
+\tag{2}
+\]
+Every first mode is in $[\lfloor m/3\rfloor,K]$, regardless of unimodality.
+
+\section{Uniform central estimates}
+For $m\ge539$ and indices in $[8m/25,17m/25]$, we establish
+\begin{align}
+0\le H_i&\le e^{-s/36},\
+0\le H_i-H_{i+1}&\le 7(s+1)e^{-s/36}/m,\
+|\Delta\log(1+r_i)|&\le (16s+33)e^{-s/36}/m,\label{eq:perturb}
+\end{align}
+where $r_i=(X_{i-1}/X_i)H_{i-1}$ and $F_i=X_i(1+r_i)$. A displayed difference assumes all needed indices are in this central interval. The same bounds hold for $F^*$.
+
+Interpolate $W(t,u)=(1+tz)^a(1+2z)^b(1+3z+uz^2)^c$, $0<t\le1$, $1\le u\le2$. Think of a pair as two bits with singleton weights one and two, and double weight $u$. All addition weight ratios are at most two. For any one or two designated bits removed, the remaining coefficient sequence $Z$ on $M$ bits satisfies $Z_j/Z_{j-1}\le2(M-j+1)/j$. At $j=i,i-1$ this is at most $9/2$: indeed $2(0.68m+1)/(0.32m-1)<4.5$ for $m\ge539$. Consequently
+\[
+\frac{\Pr(\text{designated }t\text{-bit present})}{t}
+\ge\frac2{11},\qquad
+\frac{\Pr(\text{designated pair double})}{u}
+=\frac{Z_{i-2}}{Z_i+3Z_{i-1}+uZ_{i-2}}\ge\frac1{36}.
+\]
+Logarithmically differentiating $[z^i]W(t,u)$ and integrating $t$ from zero to one and $u$ from one to two gives $Q_i/X_i\le e^{-2a/11-c/36}\le e^{-s/36}$. If $Q_i=0$, this is immediate; otherwise the limiting integral at $t=0$ is valid.
+
+The nested coupling of Lemma~\ref{coupling} changes the integrand defining $Q/X$ only by adding a forbidden low bit or completing a singly occupied pair. There are at most $s$ such vacancies. The conditional decrease is at most $2s/(m-i)$ times the integrand; $m-i\ge0.32m$ gives the bound $7s/m$. The extra correction $R/X$ when present can grow only by adding the last vacant high bit, of probability at most $2/(m-i)$, multiplied by $2^{-(b+c)}\le e^{-s/36}$. This proves the first two estimates.
+
+For $t_i=X_{i-1}/X_i$, weighted addition counting gives
+\[
+t_i=i/D_{i-1},\qquad
+D_j=m-j+b+c-\E_j[J].
+\]
+The nested coupling implies $1\le D_j-D_{j+1}\le2$. In the central interval this yields $t_i\le11/5$ and
+\[
+\frac1{2m}\le t_{i+1}-t_i=\frac1{D_i}+\frac{i(D_{i-1}-D_i)}{D_iD_{i-1}}\le\frac{17}{m}.
+\]
+These bounds hold for any two-type product of degree $m\ge539$. Combining with the estimates on $H$ yields
+$|\Delta r_i|\le (16s+33)e^{-s/36}/m$; the logarithm is 1-Lipschitz on $[1,\infty)$. This proves \eqref{eq:perturb}.
+
+\section{Analytic closure for large $s$}
+Assume $s\ge540$. All ranks within three of the mode interval lie within $[8M/25,17M/25]$ for each relevant product degree $M=m-1,m,m+1$ (in particular the minimum needed index is at least $m/3-3$, maximum at most $2m/3+4$).
+Newton's inequality for $X$, a product of real-rooted linear factors, gives
+\[
+\log\frac{X_i^2}{X_{i-1}X_{i+1}}\ge
+-\log\frac{i(m-i)}{(i+1)(m-i+1)}\ge\frac1m.
+\]
+Twice the right side of \eqref{eq:perturb} is less than $1/(40m)$, because
+\[
+e^{(s-1)/36}>80(16(s+1)+33),\quad s\ge540.
+\tag{4}
+\]
+At $s=540$ this follows from $(8/3)^{14}>80(16\cdot541+33)$ and $e>8/3$; thereafter the exponential-to-linear ratio increases. Thus $F$ and $F^*$ are strictly log-concave at every interior index in the mode interval. Together with (2) and the increasing prefix, this proves unimodality.
+
+To prove the mode step let $G$ be the extended polynomial and $Y$ its reference product. For adding an arm of length one or replacing length two by three, $Y=(1+z)X$; degree increases by one. For replacing length one by two, $X=(1+z)Z$, $Y=(1+2z)Z$, with $\deg Z=m-1$.
+
+At central ranks both $\Delta\log(Y_i/X_i)$ and $\Delta\log(X_{i-1}/Y_i)$ are at least $1/(40m)$. For the added bit the ratios are $1+t_i$ and $t_i/(1+t_i)$; log derivatives $1/(1+t)$ and $1/[t(1+t)]$, together with the bounds on $t$, give $1/(7m)$ and $1/(15m)$ respectively. For a replaced bit, the first ratio is $(1+2t)/(1+t)$ with $t=Z_{i-1}/Z_i$, log derivative $1/[(1+2t)(1+t)]$ and margin greater than $1/(35m)$. For the second, $Y=X+zZ$; by log-concavity and convolution with $1+z$, $Z_i/Z_{i+1}\ge X_i/X_{i+1}$, equivalently $Z\LR X$. Therefore
+\[
+Y_iX_i-Y_{i+1}X_{i-1}\ge X_i^2-X_{i+1}X_{i-1}\ge X_i^2/m.
+\]
+Using $Y_i\le2X_i$ and $\log u\ge1-1/u$ gives margin at least $1/(2m)$.
+
+The combined log perturbation from $F$ and $G$ is bounded by $2(16(s+1)+33)e^{-(s-1)/36}/m<1/(40m)$ using (4), since the target has $s'=s\pm1$ and degree $m$ or $m+1$. If $p$ is the first mode of $F$, applying the lower comparison at $p-1$ and upper comparison at $p+1$ gives
+\[
+G_p/G_{p-1}>F_p/F_{p-1}\ge1,\qquad
+G_{p+2}/G_{p+1}<F_{p+1}/F_p\le1.
+\]
+The strict inequalities and unimodality of $G$ force its first mode to be $p$ or $p+1$. The proof also applies when $s'=539$: the analytic central LC estimate remains valid at $539$ by the same numerical inequality (4) with $538/36>14$, so $G$ is unimodal in that boundary case.
+
+\section{Exact finite bridge}
+When $s<540$, for $F^*$ all $b$ reduce to $b=0$ by factoring $(1+2z)^b$. The exact verifier checks log-concavity of every base $F^*$ with $0\le c<540$, $0\le a<540-c$. Log-concavity with interval support is preserved by convolution: the associated Toeplitz matrix is TP$_2$, matrix products preserve nonnegative two-by-two minors by Cauchy--Binet. This also proves preservation of likelihood-ratio order $f\LR g$ (the coefficient ratio $g_i/f_i$ is nondecreasing on common support, with ordered support endpoints) under convolution by a common log-concave polynomial.
+
+For $a=0$ and $b\ge c+3$, $F=F^*$ through $K$: $R$ first contributes at $b+c+1>K$. Both sequences are nonincreasing from $K$, so they have identical first modes and $F$ is unimodal. All remaining corrected single polynomials occur in the direct corrected pair tests below.
+
+For modes, factoring out common powers of $1+2z$ reduces the three extension comparisons for uncorrected polynomials to $b=0,0,1$, respectively. The verifier checks the two-sided LR sandwich $F^*\LR G^*\LR zF^*$ with integer cross-products over these finite ranges. This implies the first-mode sandwich for unimodal positive-support sequences: a later mode than that of $zF$ contradicts its shifted ratio bound, and an earlier mode than that of $F$ contradicts the lower ratio bound. For every corrected edge with starting $b\ge c+5$, the starting and ending polynomials agree with the uncorrected ones through their respective mode intervals; when $b<c+5$, the verifier computes both actual polynomials and checks their unimodality and first modes directly. This covers edges introducing a length-one arm, eliminating the last length-one arm, and changing a length-two arm into a length-three arm in the absence of length-one arms.
+
+There are exactly two exceptions to the uncorrected lower LR comparison: $a=3$ or $4$, $c=0$, replacement one to two. These are settled for arbitrary $b$ without an infinite computation. Write $b=3t+r$, $r\in\{0,1,2\}$ and $k_0=2t+\lfloor2(r+1)/3\rfloor$. The two polynomials are $(1+2z)^b f$ and $(1+2z)^b g$ where
+$f=(1+z)^a+z$ and $g=(1+2z)((1+z)^{a-1}+z)$. For $t\ge10$, normalize each adjacent coefficient difference at $k_0+j$ by $2^{k_0}\binom{b}{k_0}$. These are rational functions in $t$ because $2^{k+1}\binom b{k+1}/(2^k\binom bk)=2(b-k)/(k+1)$. The symbolic verifier expands numerators and denominators after substituting $t=u+10$ and proves each sign from its coefficients, including zero functions. The resulting first-mode offsets from $k_0$ are
+\[
+\begin{array}{c|ccc}
+ &r=0&r=1&r=2\\\hline
+ a=3 &(2,2)&(1,1)&(1,1)\\
+ a=4 &(2,2)&(2,2)&(1,2)
+\end{array}
+\]
+The finite cases $b<30$ are computed exactly. LC of both underlying polynomials ensures the adjacent signs determine the first mode. All exceptions thus satisfy the required step.
+
+The exact GMP and Python/SymPy verification scripts are supplied with this manuscript. No approximate roots, numerical comparisons, or sampled cases are used for the finite bridge.
+\qed
+
+\section{A consequence and a limitation}
+Burcroff and O'Brien obtain the recurrence $D_\ell(x)=x(D_{\ell-1}(x)+D_{\ell-2}(x)+D_{\ell-3}(x))$ for successive elongations of one arm, for $\ell\ge3$ \cite{BO}. With all other arms of length at most three, Theorem~\ref{thm} supplies the four initial compatible selected-variable modes. The recurrence theorem of Beaton and Brown \cite[Theorem 2.2]{BB} proves unimodality for every length of that distinguished arm. Thus spiders with at most one arm longer than three are covered, with arbitrarily many arms. The proof does not automatically iterate over multiple long arms: one would need to re-establish cross-arm mode compatibility after elongations. We do not claim that stronger conclusion.
+
+\section*{AI assistance, verification, and priority}
+Emmanuel Francis directed this research. OpenAI ChatGPT (Dot) participated substantially in mathematical proof discovery, drafting, implementation, exact checking, and critical review. This artifact has not been independently peer reviewed or Lean-formalized. The author welcomes independent verification and does not assert literature priority over unexamined or contemporaneous work. Manuscript distributed under CC BY 4.0; the verification software's separate rights notice appears in the repository.
+
+\begin{thebibliography}{9}
+\bibitem{BO} A. Burcroff and G. O'Brien, \emph{Unimodality and monotonic portions of certain domination polynomials}, arXiv:2110.00709, \url{https://arxiv.org/abs/2110.00709}.
+\bibitem{BB} I. Beaton and J. I. Brown, \emph{On the unimodality of domination polynomials}, arXiv:2012.11813, \url{https://arxiv.org/abs/2012.11813}.
+\end{thebibliography}
+\end{document}

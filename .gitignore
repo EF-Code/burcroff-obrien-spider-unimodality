@@ -1,0 +1,5 @@
+verification/verify
+verification/__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

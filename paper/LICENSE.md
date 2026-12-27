@@ -1,0 +1,1 @@
+Copyright © 2026 Emmanuel Francis. The manuscript (burcroff-obrien.tex and its rendered PDF, if present) is licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/legalcode. This notice does not apply to verification software.
