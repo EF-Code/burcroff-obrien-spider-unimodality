@@ -46,9 +46,17 @@ theorem {name} : maskedRow_combined {BOUND} {c}=true := by
     return name,src
 
 def final_source():
-    imports='\n'.join(f'import ShortSpider.Certificate.CombinedRow_{c:03}' for c in range(183))
-    branches='\n'.join(f'  · exact CombinedRow_{c:03}' for c in range(183))
-    return imports+f'''
+    imports='\n'.join(f'import ShortSpider.Certificate.PackedBaseRow_{c:03}' for c in range(183))
+    branches=[]
+    for c in range(183):
+        cut=cutoff(c)
+        hmask='Or.inl rfl' if cut==BOUND-c else 'Or.inr (by decide +kernel)'
+        hcorr='Or.inl (by decide)' if c>=181 else f'Or.inr (Packed.finiteCorrections_complete {c} (by decide))'
+        branches.append(f'  · exact combinedRow_of_prefix {BOUND} {c} {cut} ({hmask}) Packed.PackedBaseRow_{c:03} ({hcorr})')
+    branches='\n'.join(branches)
+    return imports+f"""
+import ShortSpider.Certificate.PackedAllCorrections
+import ShortSpider.CombinedChunkCertificate
 namespace ShortSpider.Exact
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
@@ -59,10 +67,25 @@ theorem combinedBridge540 : maskedBridge_combined {BOUND}=true := by
 {branches}
 end ShortSpider.Exact
 namespace ShortSpider
-theorem conjecture37 : _ := conjecture37_of_masked_combined Exact.combinedBridge540
+theorem conjecture37 :
+    (∀ a b c : ℕ, ∃ m : ℕ, ShortSpider_hasMode (ShortSpider_coeff a b c) m) ∧
+    (∀ a b c : ℕ,
+      ShortSpider_modeStep (ShortSpider_coeff a b c) (ShortSpider_coeff (a+1) b c) ∧
+      ShortSpider_modeStep (ShortSpider_coeff (a+1) b c) (ShortSpider_coeff a (b+1) c) ∧
+      ShortSpider_modeStep (ShortSpider_coeff a (b+1) c) (ShortSpider_coeff a b (c+1))) := conjecture37_of_masked_combined Exact.combinedBridge540
+theorem unimodal (a b c : ℕ) :
+    ∃ m : ℕ, ShortSpider_hasMode (ShortSpider_coeff a b c) m :=
+  conjecture37.1 a b c
+theorem adjacentModes (a b c : ℕ) :
+    ShortSpider_modeStep (ShortSpider_coeff a b c) (ShortSpider_coeff (a+1) b c) ∧
+    ShortSpider_modeStep (ShortSpider_coeff (a+1) b c) (ShortSpider_coeff a (b+1) c) ∧
+    ShortSpider_modeStep (ShortSpider_coeff a (b+1) c) (ShortSpider_coeff a b (c+1)) :=
+  conjecture37.2 a b c
 #print axioms ShortSpider.conjecture37
+#print axioms ShortSpider.unimodal
+#print axioms ShortSpider.adjacentModes
 end ShortSpider
-'''
+"""
 
 def main():
     p=argparse.ArgumentParser()
@@ -75,8 +98,9 @@ def main():
     p.add_argument('--final',action='store_true')
     a=p.parse_args();new=0
     if a.final:
-        missing=[c for c in range(183) if not (DIR/f'CombinedRow_{c:03}.olean').exists()]
-        if missing: raise SystemExit(f'Missing {len(missing)} rows')
+        missing=[c for c in range(183) if not (DIR/f'PackedBaseRow_{c:03}.olean').exists()]
+        if missing: raise SystemExit(f'Missing {len(missing)} base rows')
+        if not (DIR/'PackedAllCorrections.olean').exists(): raise SystemExit('Missing all-correction theorem')
         return 0 if run('CombinedAll',final_source(),a.lean,a.timeout)[0] else 1
     for c in range(a.row_start,a.row_end):
         cut=cutoff(c)

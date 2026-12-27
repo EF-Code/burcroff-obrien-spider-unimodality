@@ -1,0 +1,5 @@
+import ShortSpider.NativePackedBaseEquivalence
+import ShortSpider.Certificate.NativeKernelBase_068_010
+#print axioms ShortSpider.NativeCore.decodedBaseChunk_eq
+#print axioms ShortSpider.NativeCore.kernelBaseChunk_sound
+#print axioms ShortSpider.NativeCore.NativeKernelBase_068_010

@@ -1,0 +1,3 @@
+'ShortSpider.NativeCore.decodedBaseChunk_eq' depends on axioms: [propext, Quot.sound]
+'ShortSpider.NativeCore.kernelBaseChunk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.NativeCore.NativeKernelBase_068_010' does not depend on any axioms
