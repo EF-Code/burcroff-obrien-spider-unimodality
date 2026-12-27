@@ -1,0 +1,24 @@
+import ShortSpider.Formula
+#print axioms ShortSpider.adj_symm
+#print axioms ShortSpider.adj_irrefl
+#print axioms ShortSpider.adj_hub_iff
+#print axioms ShortSpider.adj_one_iff
+#print axioms ShortSpider.adj_twoRoot_iff
+#print axioms ShortSpider.adj_twoLeaf_iff
+#print axioms ShortSpider.adj_threeRoot_iff
+#print axioms ShortSpider.adj_threeMid_iff
+#print axioms ShortSpider.adj_threeLeaf_iff
+#print axioms ShortSpider.vertex_cases
+#print axioms ShortSpider.dominates_iff_localValid
+#print axioms ShortSpider.coeff_eq_local
+#print axioms ShortSpider.label_injective
+#print axioms ShortSpider.vertexMap_surjective
+#print axioms ShortSpider.config_valid_iff_local
+#print axioms ShortSpider.taggedProd_eq_weight
+#print axioms ShortSpider.configWeight_eq_pow
+#print axioms ShortSpider.coeff_omissionPoly
+#print axioms ShortSpider.independent_sum
+#print axioms ShortSpider.armsGF_factor
+#print axioms ShortSpider.configGF_partition
+#print axioms ShortSpider.omissionPoly_formula
+#print axioms ShortSpider.coeff_formula
