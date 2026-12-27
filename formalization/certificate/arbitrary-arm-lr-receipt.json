@@ -1,0 +1,27 @@
+{
+  "max_arm_length": 100,
+  "sampled_spiders": 1000,
+  "checks": {
+    "A LC": 101,
+    "A interval support": 101,
+    "B LC": 101,
+    "B interval support": 101,
+    "C LC": 101,
+    "C interval support": 101,
+    "A LR B": 101,
+    "C LR B": 101,
+    "A lower extension LR": 100,
+    "A upper extension LR": 100,
+    "B lower extension LR": 100,
+    "B upper extension LR": 100,
+    "C lower extension LR": 100,
+    "C upper extension LR": 100,
+    "B recurrence": 99,
+    "C recurrence": 99,
+    "A recurrence": 98,
+    "sampled spider unimodality": 1000,
+    "sampled spider leaf mode step": 6817
+  },
+  "total": 9521,
+  "failures": 0
+}
