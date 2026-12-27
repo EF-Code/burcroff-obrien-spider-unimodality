@@ -46,8 +46,9 @@ def row_source(c,cut,corr_skip,groups):
     base=[f'MaskedBase_{c:03}_{b:03}' for b in range(chunks(cut))]
     corr=[f'MaskedCorrection_{c:03}_{b:03}' for b in range(0 if corr_skip else chunks(c+5))]
     def solve(names,indent='    '):
-        if not names:return indent+'omega'
-        return indent+'interval_cases block\n'+'\n'.join(indent+'· exact '+x for x in names)
+        if not names:return indent+'norm_num [chunkCount] at hb'
+        if len(names)==1:return indent+'have he : block=0 := by norm_num [chunkCount] at hb; omega\n'+indent+'subst block\n'+indent+'exact '+names[0]
+        return indent+'norm_num [chunkCount] at hb\n'+indent+'interval_cases block\n'+'\n'.join(indent+'· exact '+x for x in names)
     src='\n'.join(imports)+'\nnamespace ShortSpider.Exact\nset_option maxHeartbeats 0 in\nset_option maxRecDepth 100000 in\n'
     src+=f'theorem MaskedRow_{c:03} : maskedRow {BOUND} {c}=true := by\n  apply maskedRow_of_prefix {BOUND} {c} {cut}\n  · decide\n'
     src+=('  · left; rfl\n' if cut==BOUND-c else '  · right; decide +kernel\n')
@@ -74,7 +75,7 @@ theorem maskedBridge540 : maskedBridge {BOUND}=true := by
 end ShortSpider.Exact
 
 namespace ShortSpider
-theorem conjecture37 := conjecture37_of_masked Exact.maskedBridge540
+theorem conjecture37 : _ := conjecture37_of_masked Exact.maskedBridge540
 #print axioms ShortSpider.conjecture37
 end ShortSpider
 '''

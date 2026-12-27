@@ -1,0 +1,33 @@
+{
+  "status": "compiled native diagnostic passed; not a kernel-only certificate",
+  "rows": 540,
+  "row_ids_complete": true,
+  "wall_seconds_parallel": 21,
+  "shards": 6,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "native_equivalence_theorem": "ShortSpider.NativeCore.strongMaskedBridge_eq",
+  "source_hashes": {
+    "ShortSpider/NativeCore.lean": "fee05cb66fc5e4ac3232866fe980bcc576e8a0415f7d033741ed3cabd496f358",
+    "ShortSpider/NativeMasked.lean": "2a9af9029159392e5ea73491bbbad2638c96f0072385b24f7a47e43d53e1fc02",
+    "NativeStrongRun.lean": "46a3244803968d60ec1ac913e165db470fb11b4f90961c96dcfba7c1acfa2246",
+    "ShortSpider/NativeStrongEquivalence.lean": "cca6c6ce21f792b66896212ded199a0a7a4ea1f3f9610c72de8af9d576442cc6",
+    "ShortSpider/NativeStrong.lean": "adf460c4dedbb5be830d4b3a23b0d7e36aae8c452dda72436f979db491457404"
+  },
+  "generated_c_sha256": {
+    "/tmp/NativeCore.c": "9d2aa16ae257a9b45dbb0e47bf3b852f15260adbe0803f9f27dd3adb4e9964c5",
+    "/tmp/NativeMasked.c": "847794a18924c8e8b9c1d3b7b2a9ee9a32f28defbddfff28f103f65eacbb7991",
+    "/tmp/NativeStrongRun.c": "f2fe4a9010beac372ebc1b2c97d9ba66aeb79855fa9061759062c4ab38d20162",
+    "/tmp/NativeStrong.c": "34a6d09e2b8ffc16573c7454814de7764719df09eb610056690356dedf051d9c"
+  },
+  "native_executable_sha256": "025b9b25978eb7663ed6c78ab0b43a1452000e7b6d1662ed1f575fa207d70e1a",
+  "log_hashes": {
+    "certificate/native-strong-logs/rows-0-50.log": "b54267c570b5bd2652aaa9866ea1e672965dc0ca93517f1dd0499e98fe45ea53",
+    "certificate/native-strong-logs/rows-100-150.log": "911af67c34dd4b74146747b0b76bfa17c51fcc5f7c51c5295f31b63ab2ba1d20",
+    "certificate/native-strong-logs/rows-150-210.log": "b253b8535709e21874d4aa8cb4f108a5760ae5c5c9dacd6aa68156e216af83c4",
+    "certificate/native-strong-logs/rows-210-330.log": "a343e7d9cd304f97b38c130aeb878332bb288c1a902ff960c95ad8a8cbcccaa8",
+    "certificate/native-strong-logs/rows-330-540.log": "17b56216dea8e1bfa9d84be5d34ce989faf1aeafb2d67606004a6f4bd34d6eee",
+    "certificate/native-strong-logs/rows-50-100.log": "a60966ec03abb1eb1c4533effcd83b110c1e9d38678cb80bde5c14bf3548387d"
+  },
+  "base_retained": 31829,
+  "correction_retained": 17195
+}

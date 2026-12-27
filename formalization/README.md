@@ -170,3 +170,35 @@ cases vs 148,230. 33,244 expensive five-case chunks vs 59,292. The
 mask is proved monotone separately in a and c, and MaskedChunkCertificate
 checks one cutoff per row to cover its skipped suffix. The full pure
 kernel certificate remains incomplete.
+
+### Stronger half-rank correction reduction
+
+HalfRank proves that for a<=2 the actual first mode is at least the
+half-degree floor, using symmetric LC polynomial comparison and the
+exact vanishing of the center correction on the prefix. HalfSuppression
+then proves central suppression (9/13)^a (205/221)^c, including the
+full logarithmic perturbation bound. HalfMask assembles all three
+adjacent steps for source a<=1. CheckerComplete proves the converse
+direction of the exact mode-checker soundness theorem, so StrongMask
+formally certifies all omitted corrected-mode checks analytically.
+
+The exact retained bridge now has 31,829 base cases and 17,195 corrected
+cases, only 10,082 expensive five-case chunks (83% fewer than the
+original 59,292). All correction cases for c>=181 and all entire rows
+for c>=510 are proved with two small kernel cutoff certificates and
+monotonicity, without evaluating their polynomial determinants.
+The newest full conditional target is conjecture37_of_strongMasked.
+
+The compiled native masked checker passed all 540 rows in 283 seconds;
+the strongest masked checker passed all 540 rows in 21 seconds (six
+parallel shards). Their mathematical equivalence to the corresponding
+formal checkers is proved in NativeMaskedEquivalence and
+NativeStrongEquivalence. The native receipts and row logs are separate
+from pure-kernel proof results.
+
+For the strongest pure-kernel campaign run
+certificate/generate_strong_chunks.py. It reuses existing base chunk
+certificates from the earlier mask, only runs the retained correction
+rows, and assembles individual StrongRow declarations. The final
+assembly (--final) refuses to run while any required row is missing.
+The full kernel-only certificate remains incomplete.

@@ -29,3 +29,5 @@ import ShortSpider.ConditionalTheorem
 import ShortSpider.ChunkCertificate
 import ShortSpider.MaskedChunkCertificate
 import ShortSpider.NativeEquivalence
+import ShortSpider.NativeMaskedEquivalence
+import ShortSpider.NativeStrongEquivalence

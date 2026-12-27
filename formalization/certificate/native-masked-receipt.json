@@ -1,0 +1,31 @@
+{
+  "status": "compiled native diagnostic passed; not a kernel-only certificate",
+  "rows": 540,
+  "row_ids_complete": true,
+  "wall_seconds_parallel": 283,
+  "shards": 6,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "native_equivalence_theorem": "ShortSpider.NativeCore.maskedBridge_eq",
+  "source_hashes": {
+    "ShortSpider/NativeCore.lean": "fee05cb66fc5e4ac3232866fe980bcc576e8a0415f7d033741ed3cabd496f358",
+    "ShortSpider/NativeMasked.lean": "2a9af9029159392e5ea73491bbbad2638c96f0072385b24f7a47e43d53e1fc02",
+    "NativeMaskedRun.lean": "63abd85a6d29bced590115f6cdccda8e1a90d37faa7e5fc2e401d88a3a105146",
+    "ShortSpider/NativeMaskedEquivalence.lean": "b0a7ef6c0f83beb57ed2b6648db2bb1a1a0fdaffc30f41862d6407a2c808e7ab"
+  },
+  "generated_c_sha256": {
+    "/tmp/NativeCore.c": "9d2aa16ae257a9b45dbb0e47bf3b852f15260adbe0803f9f27dd3adb4e9964c5",
+    "/tmp/NativeMasked.c": "847794a18924c8e8b9c1d3b7b2a9ee9a32f28defbddfff28f103f65eacbb7991",
+    "/tmp/NativeMaskedRun.c": "4d007a64470d0c79810c6cf45bab14b9bb5667ea190662e596f0a713c96fb82e"
+  },
+  "native_executable_sha256": "8dc71c52b848d73e20b4863969abc1f2ab5d37af48ca037a991c974945384f23",
+  "log_hashes": {
+    "certificate/native-masked-logs/rows-0-150.log": "79f8414bd83daed76291069bbefcda0a1d669c153f2de72f2ff4c0d9b135e0be",
+    "certificate/native-masked-logs/rows-150-255.log": "e42e08856a03dc2f4ed8c007e19a20b87ee259652decf60b665a53168f5842ee",
+    "certificate/native-masked-logs/rows-255-335.log": "aaec60a8a38badc604f1fe5fec19f63187ae0ec6de4c8269af540240981a7f9e",
+    "certificate/native-masked-logs/rows-335-410.log": "ebbafeb9133d5875bdec2ea9fd05c3e19a3fc30ce9a580ce599f030843f70454",
+    "certificate/native-masked-logs/rows-410-480.log": "a9340615a0c058b22ef9bcd9a1c80de0cb9a632911ce9e08eb05dd79ce5dd65d",
+    "certificate/native-masked-logs/rows-480-540.log": "0e30fecd59e7bf4de13a4070650dd77c7e3405b4b252ad275eb97f38c192eda6"
+  },
+  "base_retained": 31829,
+  "correction_retained": 132345
+}
