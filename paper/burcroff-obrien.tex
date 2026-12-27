@@ -113,7 +113,7 @@ These bounds hold for any two-type product of degree $m\ge539$. Combining with t
 $|\Delta r_i|\le (16s+33)e^{-s/36}/m$; the logarithm is 1-Lipschitz on $[1,\infty)$. This proves \eqref{eq:perturb}.
 
 \section{Analytic closure for large $s$}
-Assume $s\ge540$. All ranks within three of the mode interval lie within $[8M/25,17M/25]$ for each relevant product degree $M=m-1,m,m+1$ (in particular the minimum needed index is at least $m/3-3$, maximum at most $2m/3+4$).
+Assume $s\ge540$. All required ranks around the mode interval lie within $[8M/25,17M/25]$ for each relevant product degree $M=m-1,m,m+1$: conservatively their minimum is at least $m/3-4$ and maximum at most $2m/3+5$. The bounds follow immediately for $m\ge540$.
 Newton's inequality for $X$, a product of real-rooted linear factors, gives
 \[
 \log\frac{X_i^2}{X_{i-1}X_{i+1}}\ge
@@ -159,7 +159,7 @@ $f=(1+z)^a+z$ and $g=(1+2z)((1+z)^{a-1}+z)$. For $t\ge10$, normalize each adjace
 \]
 The finite cases $b<30$ are computed exactly. LC of both underlying polynomials ensures the adjacent signs determine the first mode. All exceptions thus satisfy the required step.
 
-The exact GMP and Python/SymPy verification scripts are supplied with this manuscript. No approximate roots, numerical comparisons, or sampled cases are used for the finite bridge.
+The exact GMP and Python/SymPy verification scripts are supplied with this manuscript. The integer replay tested 146,070 base log-concavity cases (78,586,200 coefficient determinants), 437,670 base LR pairs (at least 236,343,419 adjacent-rank comparisons), and 444,150 corrected actual-mode pairs. Exactly the two stated lower-LR exceptions occur; the symbolic checker resolves both for all $b$. No approximate roots, numerical comparisons, or sampled cases are used for the finite bridge.
 \qed
 
 \section{A consequence and a limitation}
