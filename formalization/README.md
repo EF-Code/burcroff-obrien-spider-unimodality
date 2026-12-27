@@ -73,6 +73,7 @@ Additional verified modules:
   (prefix–tail double sum), cumulative mass formula and feasibility of
   downward high-bit transport, mass order comparison, normalized
   probability and per-bit bounds.
+- `WeightedBounds`: all weighted reference polynomial coefficients satisfy the exact adjacent rank bounds (weights in [1,2]), proven by induction through multiplication by each bit factor. Positivity through the degree, zero beyond the degree, strict corrected prefix and reference nonincreasing suffix follow.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 

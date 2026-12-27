@@ -70,3 +70,12 @@ import ShortSpider
 #print axioms ShortSpider.Coupling.per_bit_bounds
 #print axioms ShortSpider.centralLogConcavity_hasMode
 #print axioms ShortSpider.strict_adjacent_mode_step
+#print axioms ShortSpider.rankBounds_one
+#print axioms ShortSpider.rankBounds_mul_bit
+#print axioms ShortSpider.rankBounds_append_bits
+#print axioms ShortSpider.weighted_product_rankBounds
+#print axioms ShortSpider.rankBounds_pos
+#print axioms ShortSpider.weighted_product_positive
+#print axioms ShortSpider.rankBounds_zero_above
+#print axioms ShortSpider.strict_prefix_from_rankBounds
+#print axioms ShortSpider.reference_suffix
