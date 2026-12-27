@@ -1,0 +1,48 @@
+{
+  "method": "Compiled Lean executable diagnostic; not a pure kernel proof",
+  "wall_seconds": 27.522956494000027,
+  "shards": [
+    {
+      "start": 0,
+      "end": 90,
+      "exit": 0,
+      "seconds": 9.297355652999954,
+      "sha256": "158d2972d2367b54ef6083bc594dd45183f40a548e21aecbc23a71cdfeb01048"
+    },
+    {
+      "start": 90,
+      "end": 180,
+      "exit": 0,
+      "seconds": 27.51728709500003,
+      "sha256": "27f595c91e1f591fe0fd4503dcb8fa416a70dabcb11fcf50c513a33033e66175"
+    },
+    {
+      "start": 180,
+      "end": 270,
+      "exit": 0,
+      "seconds": 0.752796945,
+      "sha256": "a650d786c76c5fd9c5397dabaae4c20576792449002c7ca04183608a7428fa41"
+    },
+    {
+      "start": 270,
+      "end": 360,
+      "exit": 0,
+      "seconds": 0.10406612199994925,
+      "sha256": "9721b4e89e00018e25b73859449693cbe8d1d3e31b5aa03fa98f36adb49b34b8"
+    },
+    {
+      "start": 360,
+      "end": 450,
+      "exit": 0,
+      "seconds": 0.0658300559999816,
+      "sha256": "9e660a68f12a3298748ff0b9c7c1e87a714a187f7b5b40e6231156bcb3aa6954"
+    },
+    {
+      "start": 450,
+      "end": 540,
+      "exit": 0,
+      "seconds": 0.03556661499999336,
+      "sha256": "c5ada696f0d11ba0d25c4066808e00defd86a913b8088eea7095600942bd3bc8"
+    }
+  ]
+}
