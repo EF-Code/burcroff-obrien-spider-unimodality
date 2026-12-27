@@ -1,0 +1,5 @@
+'ShortSpider.Packed.pack_guard_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.shiftedGuard_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.checkMode_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.packedSpider_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortSpider.Packed.spiderModeCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
