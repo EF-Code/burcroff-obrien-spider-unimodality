@@ -202,3 +202,24 @@ certificates from the earlier mask, only runs the retained correction
 rows, and assembles individual StrongRow declarations. The final
 assembly (--final) refuses to run while any required row is missing.
 The full kernel-only certificate remains incomplete.
+
+### General half-prefix
+
+`GeneralHalfPrefix.lean` proves, for every triple of arm counts, strict
+increase of the omission coefficients until the middle reference rank. The
+proof uses a centered-interval decomposition of symmetric unimodal kernels
+and a reflection comparison for the binomial factor with its additional
+rank-one term. It supplies an improved, unconditional lower bound on the
+first mode. `WideHalfBounds.lean` and `WideReferenceMargins.lean` establish
+the accompanying 48–70% central perturbation and extension margins.
+These analytic refinements do not yet discharge the exact finite premise
+of the full graph theorem.
+
+The widened all-triple mask is now connected to the exact graph theorem:
+`conjecture37_of_masked_wide` requires only
+`Exact.maskedBridge_wide 540 = true`. The remaining exact domain contains
+9,230 base cases (1,920 five-case chunks) and 17,195 correction cases
+(3,511 five-case chunks), a total of 26,425 cases and 5,431 chunks.
+All rows c ≥ 183 are discharged by `Exact.wideMaskedRow_high`, with
+no polynomial determinant enumeration. The pure-kernel finite evaluation
+remains incomplete; earlier native receipts are not substitutes.

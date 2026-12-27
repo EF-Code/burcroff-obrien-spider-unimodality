@@ -1,0 +1,21 @@
+import ShortSpider.WideChunkCertificate
+#print axioms ShortSpider.symmetric_layer_sum
+#print axioms ShortSpider.lowPlus_convolve_symmetric_strict
+#print axioms ShortSpider.uncorrected_general_half_prefix
+#print axioms ShortSpider.actual_general_half_prefix
+#print axioms ShortSpider.actual_firstMode_general_half
+#print axioms ShortSpider.invRank_curvature_wide
+#print axioms ShortSpider.logCorrection_slope_half_wide
+#print axioms ShortSpider.add_ref_lower_margin_wide
+#print axioms ShortSpider.add_ref_upper_margin_wide
+#print axioms ShortSpider.replace_ref_lower_margin_wide
+#print axioms ShortSpider.replace_ref_upper_margin_wide
+#print axioms ShortSpider.half_masked_unimodal_wide
+#print axioms ShortSpider.half_masked_step_add1_wide
+#print axioms ShortSpider.half_masked_step_extend1_wide
+#print axioms ShortSpider.half_masked_step_extend2_wide
+#print axioms ShortSpider.Exact.maskedBridge_sound_wide
+#print axioms ShortSpider.conjecture37_of_masked_wide
+#print axioms ShortSpider.Exact.wideMaskedRow_of_prefix
+#print axioms ShortSpider.Exact.wideMask0_183
+#print axioms ShortSpider.Exact.wideMaskedBridge_of_low_rows

@@ -31,3 +31,9 @@ import ShortSpider.MaskedChunkCertificate
 import ShortSpider.NativeEquivalence
 import ShortSpider.NativeMaskedEquivalence
 import ShortSpider.NativeStrongEquivalence
+import ShortSpider.GeneralHalfPrefix
+import ShortSpider.WideHalfBounds
+import ShortSpider.WideReferenceMargins
+import ShortSpider.GeneralWideHalfMask
+import ShortSpider.WideMaskedBridge
+import ShortSpider.WideChunkCertificate

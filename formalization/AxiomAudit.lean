@@ -368,3 +368,14 @@ import ShortSpider
 #print axioms ShortSpider.Exact.strongMaskedBridge_of_low_rows
 #print axioms ShortSpider.conjecture37_of_strongMasked
 #print axioms ShortSpider.NativeCore.strongMaskedBridge_eq
+#print axioms ShortSpider.symmetric_layer_sum
+#print axioms ShortSpider.lowPlus_convolve_symmetric_strict
+#print axioms ShortSpider.uncorrected_general_half_prefix
+#print axioms ShortSpider.actual_general_half_prefix
+#print axioms ShortSpider.actual_firstMode_general_half
+#print axioms ShortSpider.invRank_curvature_wide
+#print axioms ShortSpider.logCorrection_slope_half_wide
+#print axioms ShortSpider.add_ref_lower_margin_wide
+#print axioms ShortSpider.add_ref_upper_margin_wide
+#print axioms ShortSpider.replace_ref_lower_margin_wide
+#print axioms ShortSpider.replace_ref_upper_margin_wide
