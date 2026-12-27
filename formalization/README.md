@@ -78,6 +78,8 @@ Additional verified modules:
 - `Newton`: genuine Newton inequalities for all weighted reference products, by direct induction on linear factors. The four-coefficient determinant proof reduces its residual to an exact square; it requires neither real-rootedness machinery nor a custom axiom. Gives the actual needed Newton reserve and ordinary log-concavity.
 - `QuadraticConv`: quadratic TP2 convolution preserves global LR and LC; support-sensitive LR transitivity and no-hole proofs.
 - `RankOrder`: actual switched polynomial is LR-below the reference and reference is LR-below the correction (when applicable). These are direct determinant/factor proofs, not conditional probabilistic claims. The nonnegative successful factor lies below the reference and has decreasing relative rank coefficients. Actual strict prefix and nonincreasing suffix are kernel verified.
+- `LCAssembly`: ordinary LC of the switched factor and mixed-determinant reserve inequality.
+- `Suppression`: central suppression of the actual switched and successful coefficients by exp(-(a+c)/36) relative to the reference. A new discrete proof successively replaces pair or low factors, each losing at least a 1/36 fraction; avoids formalizing a real integral. Upper coefficient-ratio bounds include zero-support endpoints.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 
