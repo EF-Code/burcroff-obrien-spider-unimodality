@@ -74,6 +74,8 @@ Additional verified modules:
   downward high-bit transport, mass order comparison, normalized
   probability and per-bit bounds.
 - `WeightedBounds`: all weighted reference polynomial coefficients satisfy the exact adjacent rank bounds (weights in [1,2]), proven by induction through multiplication by each bit factor. Positivity through the degree, zero beyond the degree, strict corrected prefix and reference nonincreasing suffix follow.
+- `Convolution`: global LR and global LC (expressed as LR relative to the shift) are preserved by multiplication by an arbitrary power of every nonnegative linear factor, including the common (1+2z)^b factors in the manuscript. The determinant proof handles zero-support endpoints.
+- `Newton`: genuine Newton inequalities for all weighted reference products, by direct induction on linear factors. The four-coefficient determinant proof reduces its residual to an exact square; it requires neither real-rootedness machinery nor a custom axiom. Gives the actual needed Newton reserve and ordinary log-concavity.
 - `Closure`: central LC plus monotone prefix/suffix implies unimodality;
   strict adjacent inequalities bound a mode to the two required ranks.
 
@@ -90,8 +92,8 @@ experiments are not presented as certificates.
 **Still open in Lean:** actual weighted hypergeometric LR and low/high
 deletion bounds (the generic stochastic comparison and transport lemmas
 are proved); integration bounding actual conditional coefficient ratios;
-Newton inequality for the weighted bit polynomials and the remaining
-reference upper bound; ordinary log-concavity/likelihood-ratio preservation
+the remaining
+reference upper bound; remaining general quadratic log-concavity preservation
 under convolution; full finite threshold and symbolic exception bridge;
 assembly of final graph-level theorem. These are research obligations,
 not lemmas assumed by the verified modules.

@@ -9,3 +9,5 @@ import ShortSpider.AnalyticScalars
 import ShortSpider.Coupling
 import ShortSpider.Closure
 import ShortSpider.WeightedBounds
+import ShortSpider.Convolution
+import ShortSpider.Newton

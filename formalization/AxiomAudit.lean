@@ -79,3 +79,16 @@ import ShortSpider
 #print axioms ShortSpider.rankBounds_zero_above
 #print axioms ShortSpider.strict_prefix_from_rankBounds
 #print axioms ShortSpider.reference_suffix
+#print axioms ShortSpider.bitConv_nonneg
+#print axioms ShortSpider.lr_bitConv
+#print axioms ShortSpider.bitConv_shift
+#print axioms ShortSpider.bitConv_coeff
+#print axioms ShortSpider.lr_mul_pow_bit
+#print axioms ShortSpider.coeff_shift
+#print axioms ShortSpider.lc_mul_pow_bit
+#print axioms ShortSpider.newton_four
+#print axioms ShortSpider.newton_one
+#print axioms ShortSpider.newton_mul_bit
+#print axioms ShortSpider.weighted_product_newton
+#print axioms ShortSpider.newton_reserve
+#print axioms ShortSpider.newton_lc
