@@ -10,6 +10,7 @@ A consequence is unimodality for arbitrarily many arms with at most one arm long
 
 ## Manuscript
 
+- [Manuscript PDF](paper/burcroff-obrien.pdf)
 - [LaTeX source](paper/burcroff-obrien.tex)
 
 ## Reproduce the finite bridge
