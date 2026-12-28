@@ -1,8 +1,10 @@
 # Unimodality and adjacent modes of short-arm spiders
 
-Emmanuel Francis • 27 December 2026
+Emmanuel Francis • 27 December 2026 (revised 28 December 2026)
 
 This repository presents an analytic and exact computational proof of **Conjecture 3.7 of Burcroff and O'Brien** (arXiv:2110.00709). For every spider with arms of lengths at most three, its domination polynomial is unimodal; moreover, deleting a leaf changes a suitable mode by at most one. The proof makes analytic estimates for all sufficiently large parameters and exhausts the remaining finite case distinctions by exact integer and symbolic arithmetic. There is no bound on the number of arms.
+
+**Related work.** Xinjun Wang's [June 2026 preprint](https://www.researchgate.net/publication/405734171_Log-concavity_of_domination_polynomials_for_spiders_with_legs_of_length_at_most_three), Theorem 1, reports log-concavity and hence unimodality for the same short-arm spiders. We acknowledge that prior claim; our distinct emphasis is the adjacent-mode comparison and the reproducible Lean formalization of both assertions of Conjecture 3.7. Wang's stated theorem does not give the adjacent-mode comparison, and our proof does not depend on his preprint.
 
 A consequence is unimodality for arbitrarily many arms with at most one arm longer than three, using the Beaton–Brown single-axis recurrence. We make no claim here about the unrestricted multi-axis spider theorem or general tree domination unimodality.
 
@@ -64,6 +66,7 @@ Build the paper with `pdflatex` (run twice), or `tectonic`, in the `paper` direc
 ## References
 
 - A. Burcroff and G. O'Brien, [Unimodality and monotonic portions of certain domination polynomials](https://arxiv.org/abs/2110.00709), Conjecture 3.7.
+- X. Wang, [Log-concavity of domination polynomials for spiders with legs of length at most three](https://www.researchgate.net/publication/405734171_Log-concavity_of_domination_polynomials_for_spiders_with_legs_of_length_at_most_three), preprint, 2 June 2026.
 - I. Beaton and J. I. Brown, [On the unimodality of domination polynomials](https://arxiv.org/abs/2012.11813), Theorem 2.2.
 
 The manuscript is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verification source is provided for reproduction; no general software license has yet been selected.

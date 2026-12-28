@@ -7,11 +7,11 @@
 \newcommand{\E}{\mathbb E}
 \title{Unimodality and adjacent modes of short-arm spiders}
 \author{Emmanuel Francis}
-\date{27 December 2026}
+\date{27 December 2026; revised 28 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove the statement of Conjecture 3.7 of Burcroff and O'Brien: for every spider whose arms have lengths at most three, the domination polynomial is unimodal, and deleting a leaf changes a suitable mode by at most one. The proof combines uniform analytic estimates and a complete finite integer and symbolic verification. We further obtain unimodality for spiders with arbitrarily many arms when at most one arm has length greater than three. The unrestricted spider or tree conjecture is not claimed. The graph-level statement of the conjecture is now verified by the Lean 4.19.0 kernel. A clean pinned-source replay of the formal development has also succeeded. Independent mathematical peer review remains pending.
+We establish the adjacent-mode condition of Conjecture 3.7 of Burcroff and O'Brien: for every spider whose arms have lengths at most three, deleting a leaf changes a suitable mode by at most one. We also give a proof of unimodality for the same family; Wang's June 2026 preprint reports the stronger log-concavity property \cite{Wang}. The proof combines uniform analytic estimates and a complete finite integer and symbolic verification. We further obtain unimodality for spiders with arbitrarily many arms when at most one arm has length greater than three. The unrestricted spider or tree conjecture is not claimed. The graph-level statement of the conjecture is now verified by the Lean 4.19.0 kernel. A clean pinned-source replay of the formal development has also succeeded. Independent mathematical peer review remains pending.
 \end{abstract}
 
 \section{Statement and notation}
@@ -24,6 +24,8 @@ Every $F$ is unimodal. For each legal extension
 the first omission mode increases by either zero or one. Consequently the last selected-vertex mode increases by either one or zero.
 \end{theorem}
 This is the stated short-arm conjecture of Burcroff and O'Brien \cite[Conj.~3.7]{BO}. The proof below uses a finite computation with an explicit bound, not a finite bound on the number of arms.
+
+\paragraph{Related work.} Wang's June 2026 preprint \cite[Theorem 1]{Wang} reports log-concavity of the domination polynomial for the same family of short-arm spiders, and hence unimodality. We acknowledge this prior claim without asserting priority for unimodality. Wang's stated theorem does not compare the modes of consecutive spiders after deleting or adding a leaf. The contribution emphasized here is the adjacent-mode comparison, along with a reproducible Lean formalization of both assertions of Conjecture 3.7. Our mathematical argument and verification do not rely on Wang's preprint.
 
 Put $m=a+b+2c$, $s=a+c$. Conditioning on the central vertex yields
 \begin{align}
@@ -190,5 +192,7 @@ This work emerged from a broader mathematical research campaign supported by G{\
 \begin{thebibliography}{9}
 \bibitem{BO} A. Burcroff and G. O'Brien, \emph{Unimodality and monotonic portions of certain domination polynomials}, arXiv:2110.00709, \url{https://arxiv.org/abs/2110.00709}.
 \bibitem{BB} I. Beaton and J. I. Brown, \emph{On the unimodality of domination polynomials}, arXiv:2012.11813, \url{https://arxiv.org/abs/2012.11813}.
+\bibitem{Wang} X. Wang, \emph{Log-concavity of domination polynomials for spiders with legs of length at most three}, preprint, 2 June 2026. \href{https://www.researchgate.net/publication/405734171_Log-concavity_of_domination_polynomials_for_spiders_with_legs_of_length_at_most_three}{ResearchGate author-uploaded manuscript}.
 \end{thebibliography}
 \end{document}
+
